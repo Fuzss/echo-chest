@@ -36,7 +36,7 @@ public class EchoChestMenu extends AbstractContainerMenu {
     }
 
     private void addContainerSlots() {
-        this.addSlot(new Slot(this.container, 0, 19, 73) {
+        this.addSlot(new Slot(this.container, 0, 19, 73, Slot.Section.CONTAINER) {
 
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -46,7 +46,7 @@ public class EchoChestMenu extends AbstractContainerMenu {
 
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 6; ++j) {
-                this.addSlot(new Slot(this.container, j + i * 6 + 1, 51 + j * 18, 24 + i * 18));
+                this.addSlot(new Slot(this.container, j + i * 6 + 1, 51 + j * 18, 24 + i * 18, Slot.Section.CONTAINER));
             }
         }
     }

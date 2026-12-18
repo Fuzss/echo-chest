@@ -4,10 +4,8 @@ import fuzs.echochest.common.EchoChest;
 import fuzs.echochest.common.world.inventory.EchoChestMenu;
 import fuzs.echochest.common.world.level.block.EchoChestBlock;
 import fuzs.echochest.common.world.level.block.entity.EchoChestBlockEntity;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -33,10 +31,6 @@ public class ModRegistry {
             "echo_chest",
             EchoChestMenu::new);
     public static final Holder.Reference<GameEvent> ITEM_TICK_GAME_EVENT = REGISTRIES.registerGameEvent("item_tick", 8);
-
-    static final TagFactory TAGS = TagFactory.make(EchoChest.MOD_ID);
-    public static final TagKey<GameEvent> ECHO_CHEST_CAN_LISTEN_GAME_EVENT_TAG = TAGS.registerGameEventTag(
-            "echo_chest_can_listen");
 
     public static void bootstrap() {
         // NO-OP

@@ -1,6 +1,7 @@
 package fuzs.echochest.common.data.tags;
 
 import fuzs.echochest.common.init.ModRegistry;
+import fuzs.echochest.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -15,7 +16,7 @@ public class ModGameEventTagsProvider extends AbstractTagsProvider<GameEvent> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModRegistry.ECHO_CHEST_CAN_LISTEN_GAME_EVENT_TAG)
+        this.tag(ModTags.GameEvents.ECHO_CHEST_CAN_LISTEN_GAME_EVENT_TAG)
                 .add(GameEvent.ENTITY_DIE, GameEvent.HIT_GROUND, ModRegistry.ITEM_TICK_GAME_EVENT);
     }
 }

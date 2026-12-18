@@ -5,8 +5,8 @@ import fuzs.echochest.common.world.inventory.EchoChestMenu;
 import fuzs.echochest.common.world.level.block.entity.EchoChestBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,7 +23,7 @@ public class EchoChestScreen extends AbstractContainerScreen<EchoChestMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFFCFCFCF, false);
         guiGraphics.text(this.font,
                 this.playerInventoryTitle,
@@ -34,7 +34,10 @@ public class EchoChestScreen extends AbstractContainerScreen<EchoChestMenu> {
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         if (this.isHovering(22, 31, 10, 38, mouseX, mouseY)) {
             guiGraphics.setTooltipForNextFrame(this.font,
                     Component.literal(
@@ -43,15 +46,13 @@ public class EchoChestScreen extends AbstractContainerScreen<EchoChestMenu> {
                             .withStyle(ChatFormatting.YELLOW),
                     mouseX,
                     mouseY);
-        } else {
-            super.extractTooltip(guiGraphics, mouseX, mouseY);
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 CONTAINER_BACKGROUND,
                 this.leftPos,
                 this.topPos,
@@ -62,7 +63,7 @@ public class EchoChestScreen extends AbstractContainerScreen<EchoChestMenu> {
                 256,
                 256);
         int height = (int) (this.menu.getExperience() / (float) EchoChestBlockEntity.MAX_EXPERIENCE * 40.0F);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 CONTAINER_BACKGROUND,
                 this.leftPos + 21,
                 this.topPos + 29 + 40 - height,

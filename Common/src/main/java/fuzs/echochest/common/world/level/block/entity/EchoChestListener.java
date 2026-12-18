@@ -1,6 +1,6 @@
 package fuzs.echochest.common.world.level.block.entity;
 
-import fuzs.echochest.common.init.ModRegistry;
+import fuzs.echochest.common.init.ModTags;
 import net.minecraft.Optionull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -73,7 +73,7 @@ final class EchoChestListener implements GameEventListener {
     }
 
     public boolean isValidVibration(Holder<GameEvent> gameEvent, GameEvent.Context context) {
-        if (!gameEvent.is(ModRegistry.ECHO_CHEST_CAN_LISTEN_GAME_EVENT_TAG)) {
+        if (!gameEvent.is(ModTags.GameEvents.ECHO_CHEST_CAN_LISTEN_GAME_EVENT_TAG)) {
             return false;
         } else {
             Entity entity = context.sourceEntity();

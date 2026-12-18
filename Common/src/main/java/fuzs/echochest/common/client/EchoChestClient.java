@@ -9,6 +9,7 @@ import fuzs.echochest.common.world.level.block.EchoChestBlock;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.core.v1.context.*;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.ItemTooltipRegistry;
+import net.minecraft.client.core.registries.ClientRegistries;
 
 public class EchoChestClient implements ClientModConstructor {
 
@@ -18,24 +19,17 @@ public class EchoChestClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.ECHO_CHEST_BLOCK_ENTITY_TYPE.value(), EchoChestRenderer::new);
-    }
-
-    @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.ECHO_CHEST_MENU_TYPE.value(), EchoChestScreen::new);
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerBlockEntityRenderer(ModRegistry.ECHO_CHEST_BLOCK_ENTITY_TYPE, EchoChestRenderer::new);
+        context.registerMenuScreen(ModRegistry.ECHO_CHEST_MENU_TYPE, EchoChestScreen::new);
+        context.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, "echo_chest",
+                UnbakedEchoChestSpecialRenderer.MAP_CODEC);
     }
 
     @Override
     public void onRegisterLayerDefinitions(LayerDefinitionsContext context) {
         context.registerLayerDefinition(EchoChestRenderer.ECHO_CHEST_MODEL_LAYER_LOCATION,
                 EchoChestRenderer::createSingleBodyLayer);
-    }
-
-    @Override
-    public void onRegisterItemModels(ItemModelsContext context) {
-        context.registerSpecialModelRenderer(EchoChest.id("echo_chest"), UnbakedEchoChestSpecialRenderer.MAP_CODEC);
     }
 
     @Override

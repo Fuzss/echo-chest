@@ -12,7 +12,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ContainerUser;
@@ -102,7 +101,7 @@ public class EchoChestBlockEntity extends ChestBlockEntity implements WorldlyCon
                     this.getBlockPos().getX() + 0.5,
                     this.getBlockPos().getY() + 0.5,
                     this.getBlockPos().getZ() + 0.5,
-                    SoundEvents.DEEPSLATE_BRICKS_BREAK,
+                    SoundEvents.DEEPSLATE_BRICKS.breakSound().orElseThrow(),
                     SoundSource.BLOCKS,
                     1.0F,
                     serverLevel.getRandom().nextFloat() * 0.2F + 0.8F);
@@ -125,7 +124,7 @@ public class EchoChestBlockEntity extends ChestBlockEntity implements WorldlyCon
 
     public void acceptExperience(int amount) {
         int lastExperience = this.experience;
-        this.experience = Mth.clamp(this.experience + amount, 0, MAX_EXPERIENCE);
+        this.experience = Math.clamp(this.experience + amount, 0, MAX_EXPERIENCE);
         if (this.experience != lastExperience) {
             this.setChanged();
         }

@@ -2,7 +2,7 @@ package fuzs.echochest.common.client.renderer.blockentity;
 
 import fuzs.echochest.common.EchoChest;
 import fuzs.echochest.common.world.level.block.entity.EchoChestBlockEntity;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import fuzs.puzzleslib.common.api.client.renderer.v1.SingleChestRenderer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
